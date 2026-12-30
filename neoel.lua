@@ -5,7 +5,7 @@ local CollectionService = game:GetService("CollectionService")
 local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 local Remotes = ReplicatedStorage:WaitForChild("EggGame"):WaitForChild("Remotes")
-local Settings = {AutoChop=false, MutationOnly=true, AutoCollect=false, EquipBest=false, AntiAFK=false, NoCollision=false, AutoHop=false, HoverCarry=false, AutoTrain=false, MinGiant=1000, MaxChop=40, Target="Any", Zone="Auto"}
+local Settings = {AutoChop=false, MutationOnly=true, AutoCollect=false, EquipBest=false, AntiAFK=false, NoCollision=false, AutoHop=false, HoverCarry=false, AutoTrain=false, AutoBubble=false, MinGiant=1000, MaxChop=40, Target="Any", Zone="Auto"}
 local Rank = {Shiny=1,Wet=2,Bloom=3,Electric=4,Chocolate=5,Gold=6,Toxic=7,["Candy Cane"]=8,Diamond=9,Rainbow=10,Volcanic=11,["Dark Matter"]=12,Frozen=13,Void=14,Astral=15,Nebula=16,Divine=17,Jolly=18,Glitched=19,Aurora=20,Sugarplum=21,Gingerbread=22}
 local gui = Instance.new("ScreenGui"); gui.Name="NeoelHub"; gui.ResetOnSpawn=false; gui.DisplayOrder=999; gui.Parent=PlayerGui
 local frame = Instance.new("Frame"); frame.Size=UDim2.new(0,260,0,560); frame.Position=UDim2.new(0,16,0.5,-280); frame.BackgroundColor3=Color3.fromRGB(20,20,28); frame.Parent=gui
@@ -102,6 +102,7 @@ local function cycle(name,options,key)
 end
 cycle("Target",{"Any","Shiny","Wet","Bloom","Electric","Chocolate","Gold","Toxic","Candy Cane","Diamond","Rainbow","Volcanic","Dark Matter","Frozen","Void","Astral","Nebula","Divine","Jolly","Glitched","Aurora","Sugarplum","Gingerbread"},"Target")
 cycle("Zone",{"Auto","Zone1","Zone2","Zone3","Zone4","Zone5","Zone6","Zone7","Zone8","Zone9","Zone10","Zone11","Zone12","Zone13","Zone14","Zone15","Zone16","Zone17","Zone18","Zone19","Zone20","Zone21","Zone22","Zone23","Zone24","Zone25","Zone26","Zone27","Zone28","Zone29"},"Zone")
+toggle("Auto Bubble","AutoBubble",function(on) if on then task.spawn(function() while Settings.AutoBubble do for i=1,5 do pcall(function() Remotes.TrainPop:FireServer(i) end) end; pcall(function() Remotes.BatSwing:FireServer() end); task.wait(1) end end) end end)
 local scan=Instance.new("TextButton"); scan.Size=UDim2.new(1,-16,0,36); scan.Position=UDim2.new(0,8,0,y); scan.BackgroundColor3=Color3.fromRGB(30,120,60); scan.TextColor3=Color3.new(1,1,1); scan.Font=Enum.Font.GothamBold; scan.Text="Scan Trees"; scan.Parent=frame
 Instance.new("UICorner",scan).CornerRadius=UDim.new(0,8)
 scan.MouseButton1Click:Connect(function() local trees=getTrees(); local mutated=0; local best=nil; local rank=0; for _,t in ipairs(trees) do if t.Rank>0 then mutated=mutated+1 end; if t.Rank>rank then rank=t.Rank; best=t end end; setStatus("Trees="..tostring(#trees).." mutated="..tostring(mutated).." best="..(best and (best.Best.." "..best.Zone) or "none")) end)
