@@ -1881,6 +1881,15 @@ MarketTab:CreateDropdown({
     end,
 })
 MarketTab:CreateDropdown({
+    Name = "Pet Name",
+    Options = { "Any pet", "Cosmic Aurora Whale" },
+    CurrentOption = { "Any pet" },
+    MultipleOptions = false,
+    Callback = function(option)
+        MarketSettings.PetName = type(option) == "table" and option[1] or option
+    end,
+})
+MarketTab:CreateDropdown({
     Name = "Mutation to Buy",
     Options = marketMutationOptions,
     CurrentOption = { "Any mutation" },
