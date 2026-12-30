@@ -14,7 +14,7 @@ local LocalPlayer = Players.LocalPlayer
 -- Isi URL raw script ini kalau script di-host online. Dipakai agar script
 -- bisa jalan lagi otomatis setelah server hop melalui queue_on_teleport.
 -- Kosongkan bila script hanya dijalankan manual dari Delta.
-local SCRIPT_URL = ""
+local SCRIPT_URL = "https://raw.githubusercontent.com/elzu00/neoel-hub/main/tree-finder.lua"
 
 -- Matikan loop dari run sebelumnya kalau script dijalankan ulang.
 local State = getgenv().DAXH_TREE_FINDER or {}
