@@ -1018,15 +1018,18 @@ local function FindPlainTree()
     local rootPart = GetRootPart()
     local playerPosition = rootPart and rootPart.Position or Vector3.zero
     local best = nil
-    for tree in pairs(Candidates) do
-        if tree:IsDescendantOf(Workspace)
-            and string.find(string.lower(tree.Name), "tree", 1, true) then
-            local position = GetPosition(tree)
-            if position then
-                local distance = (position - playerPosition).Magnitude
-                if not best or distance < best.Distance then
-                    best = { Instance = tree, Mutation = "Plain", Position = position, Distance = distance }
-                end
+    for _, item in ipairs(GetTreeModels()) do
+        local hitbox = item.Instance:FindFirstChild("Hitbox")
+        if hitbox then
+            local distance = (hitbox.Position - playerPosition).Magnitude
+            if not best or distance < best.Distance then
+                best = {
+                    Instance = item.Instance,
+                    Mutation = "Plain",
+                    Position = hitbox.Position,
+                    Distance = distance,
+                    Zone = item.Zone,
+                }
             end
         end
     end
@@ -1190,6 +1193,12 @@ local function HandleScan()
         EmptyScans += 1
         LastTarget = nil
         LastNotifiedKey = nil
+
+        if Settings.AutoChop and Settings.MutationOnly and bestOverall and not Chopping then
+            EmptyScans = 0
+            task.spawn(ChopTarget, bestOverall)
+            return
+        end
 
         if Settings.AutoChop and not Settings.MutationOnly and not Chopping then
             local plain = FindPlainTree()
@@ -1594,6 +1603,12 @@ MainTab:CreateToggle({
         LastTarget = nil
         Notify("Neoel Hub", "Auto Chop: " .. tostring(value), 2)
         SetStatus("Status: Auto Chop " .. tostring(value))
+        if value then
+            task.spawn(function()
+                local ok, err = pcall(HandleScan)
+                if not ok then warn("[Neoel Hub] AutoChop scan:", err) end
+            end)
+        end
     end,
 })
 
