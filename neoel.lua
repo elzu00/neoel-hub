@@ -21,11 +21,11 @@ local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
 local tabs={"Home","Farm","Training","Feeding","Eggs","Shop"}
-for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(50,50,70) or Color3.fromRGB(28,28,40); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8) end
+for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8) end
 local y=0
 local function toggle(name,key,fn)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
-    b.BackgroundColor3=Color3.fromRGB(28,28,34); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
+    b.BackgroundColor3=Color3.fromRGB(20,8,11); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
     b.Text=name..": "..(Settings[key] and "ON" or "OFF"); b.Parent=scroll; Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
     b.MouseButton1Click:Connect(function() Settings[key]=not Settings[key]; b.Text=name..": "..(Settings[key] and "ON" or "OFF"); if fn then fn(Settings[key]) end end)
     return b
@@ -100,14 +100,14 @@ toggle("Hover Carry","HoverCarry",function(on) if on then task.spawn(function() 
 toggle("Auto Train","AutoTrain",function(on) if on then task.spawn(function() while Settings.AutoTrain do for _,d in ipairs(Workspace:GetDescendants()) do if d:IsA("ProximityPrompt") and (string.find(string.lower(d.Name..d.ActionText..d.ObjectText),"train") or string.find(string.lower(d.Name..d.ActionText..d.ObjectText),"bubble")) then pcall(function() fireproximityprompt(d,d.HoldDuration) end) end end; task.wait(1) end end) end end)
 local function cycle(name,options,key)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
-    b.BackgroundColor3=Color3.fromRGB(28,28,34); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
+    b.BackgroundColor3=Color3.fromRGB(20,8,11); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
     b.Text=name..": "..Settings[key]; b.Parent=scroll; Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
     local i=1; b.MouseButton1Click:Connect(function() i=i%#options+1; Settings[key]=options[i]; b.Text=name..": "..Settings[key] end)
 end
 cycle("Target",{"Any","Shiny","Wet","Bloom","Electric","Chocolate","Gold","Toxic","Candy Cane","Diamond","Rainbow","Volcanic","Dark Matter","Frozen","Void","Astral","Nebula","Divine","Jolly","Glitched","Aurora","Sugarplum","Gingerbread"},"Target")
 cycle("Zone",{"Auto","Zone1","Zone2","Zone3","Zone4","Zone5","Zone6","Zone7","Zone8","Zone9","Zone10","Zone11","Zone12","Zone13","Zone14","Zone15","Zone16","Zone17","Zone18","Zone19","Zone20","Zone21","Zone22","Zone23","Zone24","Zone25","Zone26","Zone27","Zone28","Zone29"},"Zone")
 toggle("Auto Bubble","AutoBubble",function(on) if on then task.spawn(function() while Settings.AutoBubble do for i=1,5 do pcall(function() Remotes.TrainPop:FireServer(i) end) end; pcall(function() Remotes.BatSwing:FireServer() end); task.wait(1) end end) end end)
-local scan=Instance.new("TextButton"); scan.Size=UDim2.new(1,-16,0,36); scan.Position=UDim2.new(0,8,0,y); scan.BackgroundColor3=Color3.fromRGB(90,90,105); scan.TextColor3=Color3.new(1,1,1); scan.Font=Enum.Font.GothamBold; scan.Text="Scan Trees"; scan.Parent=scroll
+local scan=Instance.new("TextButton"); scan.Size=UDim2.new(1,-16,0,36); scan.Position=UDim2.new(0,8,0,y); scan.BackgroundColor3=Color3.fromRGB(160,20,35); scan.TextColor3=Color3.new(1,1,1); scan.Font=Enum.Font.GothamBold; scan.Text="Scan Trees"; scan.Parent=scroll
 Instance.new("UICorner",scan).CornerRadius=UDim.new(0,8)
 scan.MouseButton1Click:Connect(function() local trees=getTrees(); local mutated=0; local best=nil; local rank=0; for _,t in ipairs(trees) do if t.Rank>0 then mutated=mutated+1 end; if t.Rank>rank then rank=t.Rank; best=t end end; setStatus("Trees="..tostring(#trees).." mutated="..tostring(mutated).." best="..(best and (best.Best.." "..best.Zone) or "none")) end)
 setStatus("ready, press Scan Trees")
