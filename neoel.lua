@@ -29,13 +29,14 @@ local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); statu
 local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
-local tabs={"⌂","🌲","🏋","🍎","🥚","🛒"}
-for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() setStatus(name.." | Neoel Hub | Scan Trees, Auto Chop, Auto Bubble work") end) end
-local y=0
+local tabs={"⌂","🌲","🏋","🥚","🛒","🌐","🎯"}
+for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() local pages={"Home","Farm","Training","Eggs","Shop","Server","Filter"}; curPage=pages[i]; local yy=0; for _,b in ipairs(pageBtns) do if b:GetAttribute("Page")==curPage then b.Visible=true; b.Position=UDim2.new(0,8,0,yy); yy=yy+42 else b.Visible=false end end; setStatus(curPage) end) end
+local y=0; local pageBtns={}; local curPage="Farm"
+local nextPage="Farm"
 local function toggle(name,key,fn)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
     b.BackgroundColor3=Color3.fromRGB(20,8,11); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
-    b.Text=name..": "..(Settings[key] and "ON" or "OFF"); b.Parent=scroll; Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
+    b.Text=name..": "..(Settings[key] and "ON" or "OFF"); b.Parent=scroll; b:SetAttribute("Page",nextPage); pageBtns[#pageBtns+1]=b; Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
     b.MouseButton1Click:Connect(function() Settings[key]=not Settings[key]; b.Text=name..": "..(Settings[key] and "ON" or "OFF"); if fn then fn(Settings[key]) end end)
     return b
 end
@@ -97,27 +98,27 @@ local function collectLoop()
         task.wait(1)
     end
 end
-toggle("Auto Chop","AutoChop",function(on) if on then task.spawn(chopLoop) end end)
+nextPage="Farm"; toggle("Auto Chop","AutoChop",function(on) if on then task.spawn(chopLoop) end end)
 toggle("Mutation Only","MutationOnly")
 toggle("Auto Collect Fruit","AutoCollect",function(on) if on then task.spawn(collectLoop) end end)
-toggle("Equip Best Pets","EquipBest",function(on) if on then task.spawn(function() while Settings.EquipBest do pcall(function() Remotes.EquipBestPets:FireServer() end); task.wait(1.5) end end) end end)
-toggle("No Collision","NoCollision",function(on) if on then task.spawn(function() while Settings.NoCollision do local c=LocalPlayer.Character; if c then for _,d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then d.CanCollide=false end end end; task.wait(0.5) end end) end end)
+nextPage="Eggs"; toggle("Equip Best Pets","EquipBest",function(on) if on then task.spawn(function() while Settings.EquipBest do pcall(function() Remotes.EquipBestPets:FireServer() end); task.wait(1.5) end end) end end)
+nextPage="Training"; toggle("No Collision","NoCollision",function(on) if on then task.spawn(function() while Settings.NoCollision do local c=LocalPlayer.Character; if c then for _,d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then d.CanCollide=false end end end; task.wait(0.5) end end) end end)
 toggle("Anti-AFK","AntiAFK",function(on) if on then task.spawn(function() local vu=game:GetService("VirtualUser"); while Settings.AntiAFK do pcall(function() vu:CaptureController(); vu:ClickButton2(Vector2.new()) end); task.wait(60) end end) end end)
 
-toggle("Auto Server Hop","AutoHop",function(on) if on then task.spawn(function() local empty=0; while Settings.AutoHop do local trees=getTrees(); local found=false; for _,t in ipairs(trees) do if t.Rank>0 then found=true end end; if found then empty=0 else empty=empty+1 end; if empty>=3 then setStatus("Hop server"); pcall(function() game:GetService("TeleportService"):Teleport(game.PlaceId,LocalPlayer) end); break end; task.wait(5) end end) end end)
-toggle("Hover Carry","HoverCarry",function(on) if on then task.spawn(function() while Settings.HoverCarry do local r=root(); if r then r.CFrame=r.CFrame*CFrame.new(0,2,0) end; task.wait(0.5) end end) end end)
+nextPage="Server"; toggle("Auto Server Hop","AutoHop",function(on) if on then task.spawn(function() local empty=0; while Settings.AutoHop do local trees=getTrees(); local found=false; for _,t in ipairs(trees) do if t.Rank>0 then found=true end end; if found then empty=0 else empty=empty+1 end; if empty>=3 then setStatus("Hop server"); pcall(function() game:GetService("TeleportService"):Teleport(game.PlaceId,LocalPlayer) end); break end; task.wait(5) end end) end end)
+nextPage="Farm"; toggle("Hover Carry","HoverCarry",function(on) if on then task.spawn(function() while Settings.HoverCarry do local r=root(); if r then r.CFrame=r.CFrame*CFrame.new(0,2,0) end; task.wait(0.5) end end) end end)
 local function cycle(name,options,key)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
     b.BackgroundColor3=Color3.fromRGB(20,8,11); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
-    b.Text=name..": "..Settings[key]; b.Parent=scroll; Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
+    b.Text=name..": "..Settings[key]; b.Parent=scroll; b:SetAttribute("Page",nextPage); pageBtns[#pageBtns+1]=b; Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
     local i=1; b.MouseButton1Click:Connect(function() i=i%#options+1; Settings[key]=options[i]; b.Text=name..": "..Settings[key] end)
 end
-cycle("Target",{"Any","Shiny","Wet","Bloom","Electric","Chocolate","Gold","Toxic","Candy Cane","Diamond","Rainbow","Volcanic","Dark Matter","Frozen","Void","Astral","Nebula","Divine","Jolly","Glitched","Aurora","Sugarplum","Gingerbread"},"Target")
+nextPage="Filter"; cycle("Target",{"Any","Shiny","Wet","Bloom","Electric","Chocolate","Gold","Toxic","Candy Cane","Diamond","Rainbow","Volcanic","Dark Matter","Frozen","Void","Astral","Nebula","Divine","Jolly","Glitched","Aurora","Sugarplum","Gingerbread"},"Target")
 cycle("Zone",{"Auto","Zone1","Zone2","Zone3","Zone4","Zone5","Zone6","Zone7","Zone8","Zone9","Zone10","Zone11","Zone12","Zone13","Zone14","Zone15","Zone16","Zone17","Zone18","Zone19","Zone20","Zone21","Zone22","Zone23","Zone24","Zone25","Zone26","Zone27","Zone28","Zone29"},"Zone")
 local bubbleId=0
 Remotes.TrainPop.OnClientEvent:Connect(function(a,b) if a=="Show" and type(b)=="number" then bubbleId=b; if Settings.AutoBubble then pcall(function() Remotes.TrainPop:FireServer(b) end) end end end)
-toggle("Auto Bubble","AutoBubble",function(on) if on and bubbleId>0 then pcall(function() Remotes.TrainPop:FireServer(bubbleId) end) end end)
-local scan=Instance.new("TextButton"); scan.Size=UDim2.new(1,-16,0,36); scan.Position=UDim2.new(0,8,0,y); scan.BackgroundColor3=Color3.fromRGB(160,20,35); scan.TextColor3=Color3.new(1,1,1); scan.Font=Enum.Font.GothamBold; scan.Text="Scan Trees"; scan.Parent=scroll
+nextPage="Training"; toggle("Auto Bubble","AutoBubble",function(on) if on and bubbleId>0 then pcall(function() Remotes.TrainPop:FireServer(bubbleId) end) end end)
+local scan=Instance.new("TextButton"); scan.Size=UDim2.new(1,-16,0,36); scan.Position=UDim2.new(0,8,0,y); scan.BackgroundColor3=Color3.fromRGB(160,20,35); scan.TextColor3=Color3.new(1,1,1); scan.Font=Enum.Font.GothamBold; scan.Text="Scan Trees"; scan.Parent=scroll; scan:SetAttribute("Page","Home"); pageBtns[#pageBtns+1]=scan
 Instance.new("UICorner",scan).CornerRadius=UDim.new(0,8)
 scan.MouseButton1Click:Connect(function() local trees=getTrees(); local mutated=0; local best=nil; local rank=0; for _,t in ipairs(trees) do if t.Rank>0 then mutated=mutated+1 end; if t.Rank>rank then rank=t.Rank; best=t end end; setStatus("Trees="..tostring(#trees).." mutated="..tostring(mutated).." best="..(best and (best.Best.." "..best.Zone) or "none")) end)
-setStatus("ready, press Scan Trees")
+setStatus("Farm"); do local yy=0; for _,b in ipairs(pageBtns) do if b:GetAttribute("Page")=="Farm" then b.Visible=true; b.Position=UDim2.new(0,8,0,yy); yy=yy+42 else b.Visible=false end end end
