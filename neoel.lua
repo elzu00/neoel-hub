@@ -16,12 +16,21 @@ local icon=Instance.new("ImageButton"); icon.Size=UDim2.new(0,52,0,52); icon.Pos
 Instance.new("UICorner",icon).CornerRadius=UDim.new(1,0); local iglow=Instance.new("UIStroke",icon); iglow.Color=Color3.fromRGB(255,40,50); iglow.Thickness=2; iglow.Transparency=0.35
 dash.MouseButton1Click:Connect(function() frame.Visible=false; icon.Visible=true end)
 icon.MouseButton1Click:Connect(function() frame.Visible=true; icon.Visible=false end)
+
+local UIS=game:GetService("UserInputService")
+local function drag(obj)
+ local dragging=false; local startPos; local startObj
+ obj.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then dragging=true; startPos=i.Position; startObj=obj.Position end end)
+ UIS.InputChanged:Connect(function(i) if dragging and (i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseMovement) then local d=i.Position-startPos; obj.Position=UDim2.new(startObj.X.Scale,startObj.X.Offset+d.X,startObj.Y.Scale,startObj.Y.Offset+d.Y) end end)
+ UIS.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then dragging=false end end)
+end
+drag(frame); drag(icon)
 local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); status.Position=UDim2.new(0,8,0,36); status.BackgroundTransparency=1; status.Text="Status: ready"; status.TextColor3=Color3.fromRGB(255,90,90); status.Font=Enum.Font.Gotham; status.TextSize=13; status.TextWrapped=true; status.Parent=frame
 local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
 local tabs={"Home","Farm","Training","Feeding","Eggs","Shop"}
-for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8) end
+for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() setStatus(name.." tab") end) end
 local y=0
 local function toggle(name,key,fn)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
