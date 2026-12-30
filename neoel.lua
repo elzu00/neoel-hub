@@ -106,4 +106,9 @@ SetLeft:AddLabel("Menu key: RightShift")
 SetLeft:AddToggle("Watermark",{Text="Watermark",Default=true,Callback=function(on) Library:SetWatermarkVisibility(on) end})
 local SetRight=SettingsTab:AddRightGroupbox("Credits")
 SetRight:AddLabel("Neoel Hub")
+
+local logoGui=Instance.new("ScreenGui"); logoGui.Name="NeoelLogo"; logoGui.ResetOnSpawn=false; logoGui.DisplayOrder=998; logoGui.Parent=PlayerGui
+local logoBtn=Instance.new("ImageButton"); logoBtn.Size=UDim2.new(0,56,0,56); logoBtn.Position=UDim2.new(0,16,0.5,-28); logoBtn.BackgroundColor3=Color3.fromRGB(24,5,8); logoBtn.Image="rbxassetid://90414991684071"; logoBtn.Parent=logoGui
+Instance.new("UICorner",logoBtn).CornerRadius=UDim.new(0,14); local lglow=Instance.new("UIStroke",logoBtn); lglow.Color=Color3.fromRGB(255,40,50); lglow.Thickness=2; lglow.Transparency=0.35
+logoBtn.MouseButton1Click:Connect(function() pcall(function() Library:Toggle() end) end)
 notify("ready, press Scan Trees")
