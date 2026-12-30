@@ -112,7 +112,20 @@ task.spawn(function()
     end
 end)
 btn.MouseButton1Click:Connect(function()
-    local dump = deepScan() .. "\n== Remote Log ==\n" .. table.concat(logs, "\n")
-    if type(setclipboard) == "function" then pcall(setclipboard, dump) end
-    btn.Text = "Copied all, paste to Muse"
+    btn.Text = "Scanning..."
+    local ok, dump = pcall(function()
+        return deepScan() .. "\n== Remote Log ==\n" .. table.concat(logs, "\n")
+    end)
+    if not ok then
+        btn.Text = "Scan error: " .. tostring(dump)
+        return
+    end
+    local copied = false
+    if type(setclipboard) == "function" then copied = pcall(setclipboard, dump) end
+    if not copied and type(writefile) == "function" then
+        copied = pcall(writefile, "neoel-recorder.txt", dump)
+        btn.Text = copied and "Saved neoel-recorder.txt" or "Copy failed"
+    else
+        btn.Text = copied and ("Copied " .. tostring(#logs) .. " logs, paste to Muse") or "Copy failed"
+    end
 end)
