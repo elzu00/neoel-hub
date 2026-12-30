@@ -8,15 +8,15 @@ local Remotes = ReplicatedStorage:WaitForChild("EggGame"):WaitForChild("Remotes"
 local Settings = {AutoChop=false, MutationOnly=true, AutoCollect=false, EquipBest=false, AntiAFK=false, NoCollision=false, AutoHop=false, HoverCarry=false, AutoTrain=false, AutoBubble=false, MinGiant=1000, MaxChop=40, Target="Any", Zone="Auto"}
 local Rank = {Shiny=1,Wet=2,Bloom=3,Electric=4,Chocolate=5,Gold=6,Toxic=7,["Candy Cane"]=8,Diamond=9,Rainbow=10,Volcanic=11,["Dark Matter"]=12,Frozen=13,Void=14,Astral=15,Nebula=16,Divine=17,Jolly=18,Glitched=19,Aurora=20,Sugarplum=21,Gingerbread=22}
 local gui = Instance.new("ScreenGui"); gui.Name="NeoelHub"; gui.ResetOnSpawn=false; gui.DisplayOrder=999; gui.Parent=PlayerGui
-local frame = Instance.new("Frame"); frame.Size=UDim2.new(0,420,0,420); frame.Position=UDim2.new(0,16,0.5,-210); frame.BackgroundColor3=Color3.fromRGB(10,10,12); frame.Parent=gui
-Instance.new("UICorner",frame).CornerRadius=UDim.new(0,12); local glow=Instance.new("UIStroke",frame); glow.Color=Color3.fromRGB(220,220,230); glow.Thickness=2; glow.Transparency=0.35
+local frame = Instance.new("Frame"); frame.Size=UDim2.new(0,420,0,420); frame.Position=UDim2.new(0,16,0.5,-210); frame.BackgroundColor3=Color3.fromRGB(18,6,8); frame.Parent=gui
+Instance.new("UICorner",frame).CornerRadius=UDim.new(0,12); local glow=Instance.new("UIStroke",frame); glow.Color=Color3.fromRGB(255,40,50); glow.Thickness=2; glow.Transparency=0.35
 local title=Instance.new("TextLabel"); title.Size=UDim2.new(1,-44,0,36); title.BackgroundTransparency=1; title.Text="Neoel Hub"; title.TextColor3=Color3.new(1,1,1); title.Font=Enum.Font.GothamBold; title.TextSize=18; title.Parent=frame
 local dash=Instance.new("TextButton"); dash.Size=UDim2.new(0,36,0,36); dash.Position=UDim2.new(1,-40,0,0); dash.BackgroundTransparency=1; dash.Text="-"; dash.TextColor3=Color3.new(1,1,1); dash.Font=Enum.Font.GothamBold; dash.TextSize=20; dash.Parent=frame
-local icon=Instance.new("TextButton"); icon.Size=UDim2.new(0,52,0,52); icon.Position=UDim2.new(0,16,0.5,-26); icon.BackgroundColor3=Color3.fromRGB(10,10,12); icon.Text="CENTIPEDE"; icon.TextColor3=Color3.new(1,1,1); icon.Font=Enum.Font.GothamBold; icon.Visible=false; icon.Parent=gui
+local icon=Instance.new("TextButton"); icon.Size=UDim2.new(0,52,0,52); icon.Position=UDim2.new(0,16,0.5,-26); icon.BackgroundColor3=Color3.fromRGB(18,6,8); icon.Text="CENTIPEDE"; icon.TextColor3=Color3.new(1,1,1); icon.Font=Enum.Font.GothamBold; icon.Visible=false; icon.Parent=gui
 Instance.new("UICorner",icon).CornerRadius=UDim.new(1,0)
 dash.MouseButton1Click:Connect(function() frame.Visible=false; icon.Visible=true end)
 icon.MouseButton1Click:Connect(function() frame.Visible=true; icon.Visible=false end)
-local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); status.Position=UDim2.new(0,8,0,36); status.BackgroundTransparency=1; status.Text="Status: ready"; status.TextColor3=Color3.fromRGB(230,230,235); status.Font=Enum.Font.Gotham; status.TextSize=13; status.TextWrapped=true; status.Parent=frame
+local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); status.Position=UDim2.new(0,8,0,36); status.BackgroundTransparency=1; status.Text="Status: ready"; status.TextColor3=Color3.fromRGB(255,90,90); status.Font=Enum.Font.Gotham; status.TextSize=13; status.TextWrapped=true; status.Parent=frame
 local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
