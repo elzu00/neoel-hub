@@ -74,6 +74,7 @@ local function tapCenter()
     VirtualInputManager:SendMouseButtonEvent(x, y, 0, true, game, 0)
     task.wait(0.05)
     VirtualInputManager:SendMouseButtonEvent(x, y, 0, false, game, 0)
+    pcall(function() VirtualInputManager:SendTouchEvent(0, 0, x, y) end)
 end
 
 local function readPercent()
@@ -98,6 +99,7 @@ button.MouseButton1Click:Connect(function()
             local lastTap = 0
             while Enabled and Generation == State.Generation do
                 local percent = readPercent()
+                button.Text = "Auto Perfect: ON " .. tostring(percent or "-") .. "%" 
                 if percent and percent >= Threshold and os.clock() - lastTap > 1 then
                     lastTap = os.clock()
                     tapCenter()
