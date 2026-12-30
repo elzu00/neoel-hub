@@ -1430,6 +1430,27 @@ end
 
 IconButton.MouseButton1Click:Connect(function()
     SetMinimized(false)
+    DashButton.Visible = true
+end)
+
+-- Tombol garis (—) di pojok kanan atas, menyatu dengan title bar.
+DashButton = Instance.new("TextButton")
+DashButton.Name = "MinimizeDash"
+DashButton.Size = UDim2.new(0, 44, 0, 32)
+DashButton.Position = UDim2.new(1, -56, 0, 12)
+DashButton.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
+DashButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+DashButton.Text = "—"
+DashButton.TextSize = 20
+DashButton.Font = Enum.Font.GothamBold
+DashButton.Visible = true
+DashButton.Parent = IconGui
+local dashCorner = Instance.new("UICorner")
+dashCorner.CornerRadius = UDim.new(0, 8)
+dashCorner.Parent = DashButton
+DashButton.MouseButton1Click:Connect(function()
+    DashButton.Visible = false
+    SetMinimized(true)
 end)
 
 -- Icon bisa digeser.
@@ -1463,12 +1484,6 @@ end)
 
 MainTab:CreateSection("Status")
 StatusLabel = MainTab:CreateLabel("Status: waiting for first scan...")
-MainTab:CreateButton({
-    Name = "Minimize UI",
-    Callback = function()
-        SetMinimized(true)
-    end,
-})
 MainTab:CreateSection("Target Settings")
 
 local MutationOptions = { "Any" }
