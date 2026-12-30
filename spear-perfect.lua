@@ -30,6 +30,38 @@ button.Font = Enum.Font.GothamBold
 button.Parent = gui
 Instance.new("UICorner", button).CornerRadius = UDim.new(0,10)
 
+local dash = Instance.new("TextButton")
+dash.Size = UDim2.new(0, 36, 0, 44)
+dash.Position = UDim2.new(0, 190, 0.5, -22)
+dash.BackgroundColor3 = Color3.fromRGB(20,20,28)
+dash.TextColor3 = Color3.fromRGB(255,255,255)
+dash.Text = "—"
+dash.TextSize = 18
+dash.Font = Enum.Font.GothamBold
+dash.Parent = gui
+Instance.new("UICorner", dash).CornerRadius = UDim.new(0,10)
+
+local icon = Instance.new("TextButton")
+icon.Size = UDim2.new(0, 52, 0, 52)
+icon.Position = UDim2.new(0, 16, 0.5, -26)
+icon.BackgroundColor3 = Color3.fromRGB(20,20,28)
+icon.Text = "🎯"
+icon.TextSize = 24
+icon.Visible = false
+icon.Parent = gui
+Instance.new("UICorner", icon).CornerRadius = UDim.new(1,0)
+
+dash.MouseButton1Click:Connect(function()
+    button.Visible = false
+    dash.Visible = false
+    icon.Visible = true
+end)
+icon.MouseButton1Click:Connect(function()
+    button.Visible = true
+    dash.Visible = true
+    icon.Visible = false
+end)
+
 local function tapCenter()
     local camera = workspace.CurrentCamera
     local size = camera and camera.ViewportSize or Vector2.new(800,600)
