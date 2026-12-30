@@ -97,7 +97,6 @@ toggle("Anti-AFK","AntiAFK",function(on) if on then task.spawn(function() local 
 
 toggle("Auto Server Hop","AutoHop",function(on) if on then task.spawn(function() local empty=0; while Settings.AutoHop do local trees=getTrees(); local found=false; for _,t in ipairs(trees) do if t.Rank>0 then found=true end end; if found then empty=0 else empty=empty+1 end; if empty>=3 then setStatus("Hop server"); pcall(function() game:GetService("TeleportService"):Teleport(game.PlaceId,LocalPlayer) end); break end; task.wait(5) end end) end end)
 toggle("Hover Carry","HoverCarry",function(on) if on then task.spawn(function() while Settings.HoverCarry do local r=root(); if r then r.CFrame=r.CFrame*CFrame.new(0,2,0) end; task.wait(0.5) end end) end end)
-toggle("Auto Train","AutoTrain",function(on) if on then task.spawn(function() while Settings.AutoTrain do for _,d in ipairs(Workspace:GetDescendants()) do if d:IsA("ProximityPrompt") and (string.find(string.lower(d.Name..d.ActionText..d.ObjectText),"train") or string.find(string.lower(d.Name..d.ActionText..d.ObjectText),"bubble")) then pcall(function() fireproximityprompt(d,d.HoldDuration) end) end end; task.wait(1) end end) end end)
 local function cycle(name,options,key)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
     b.BackgroundColor3=Color3.fromRGB(20,8,11); b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextSize=14
