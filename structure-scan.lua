@@ -14,7 +14,21 @@ local function scan(root, label, maxDepth)
     local function walk(obj, depth)
         if depth > maxDepth then return end
         for _, child in ipairs(obj:GetChildren()) do
-            add(string.rep("  ", depth) .. child.Name .. " [" .. child.ClassName .. "]")
+            local extra = ""
+            pcall(function()
+                if child:IsA("ValueBase") then extra = " = " .. tostring(child.Value) end
+                if child:IsA("BasePart") then extra = " pos=" .. tostring(child.Position) .. " size=" .. tostring(child.Size) end
+                if child:IsA("ProximityPrompt") then extra = " action=" .. child.ActionText .. " object=" .. child.ObjectText .. " hold=" .. tostring(child.HoldDuration) end
+            end)
+            add(string.rep("  ", depth) .. child.Name .. " [" .. child.ClassName .. "]" .. extra)
+            pcall(function()
+                for k, v in pairs(child:GetAttributes()) do
+                    add(string.rep("  ", depth) .. "  @" .. k .. " = " .. tostring(v))
+                end
+                for _, tag in ipairs(game:GetService("CollectionService"):GetTags(child)) do
+                    add(string.rep("  ", depth) .. "  #tag " .. tag)
+                end
+            end)
             if child:IsA("RemoteEvent") or child:IsA("RemoteFunction")
                 or child:IsA("ProximityPrompt") or child:IsA("ClickDetector") then
                 add(string.rep("  ", depth) .. "  ^ " .. child:GetFullName())
@@ -25,8 +39,8 @@ local function scan(root, label, maxDepth)
     walk(root, 0)
 end
 
-scan(Workspace, "Workspace", 3)
-scan(ReplicatedStorage, "ReplicatedStorage", 3)
+scan(Workspace, "Workspace", 4)
+scan(ReplicatedStorage, "ReplicatedStorage", 4)
 add("== PlayerGui text ==")
 for _, d in ipairs(PlayerGui:GetDescendants()) do
     if (d:IsA("TextLabel") or d:IsA("TextButton")) and d.Text ~= "" then
