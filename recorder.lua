@@ -91,7 +91,7 @@ pcall(function()
         local oldNamecall
         oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
             local method = getnamecallmethod()
-            if (method == "FireServer" or method == "InvokeServer") and typeof(self) == "Instance" and string.find(self:GetFullName(), "EggGame", 1, true) then
+            if (method == "FireServer" or method == "InvokeServer") and typeof(self) == "Instance" then
                 local parts = {}
                 for i, a in ipairs({...}) do parts[i] = fmt(a) end
                 logs[#logs + 1] = method .. " " .. self:GetFullName() .. "(" .. table.concat(parts, ", ") .. ")"
@@ -106,7 +106,15 @@ task.spawn(function()
         task.wait(0.5)
     end
 end)
+local chunkIndex = 0
+local chunks = nil
 btn.MouseButton1Click:Connect(function()
+    if chunks and chunkIndex < #chunks then
+        chunkIndex = chunkIndex + 1
+        if type(setclipboard) == "function" then pcall(setclipboard, chunks[chunkIndex]) end
+        btn.Text = "Copied part " .. tostring(chunkIndex) .. "/" .. tostring(#chunks)
+        return
+    end
     btn.Text = "Scanning..."
     local ok, dump = pcall(function()
         return deepScan() .. "\n== Remote Log ==\n" .. table.concat(logs, "\n")
@@ -115,12 +123,15 @@ btn.MouseButton1Click:Connect(function()
         btn.Text = "Scan error: " .. tostring(dump)
         return
     end
+    chunks = {}
+    for i = 1, #dump, 30000 do chunks[#chunks + 1] = string.sub(dump, i, i + 29999) end
+    chunkIndex = 1
     local copied = false
-    if type(setclipboard) == "function" then copied = pcall(setclipboard, dump) end
+    if type(setclipboard) == "function" then copied = pcall(setclipboard, chunks[1]) end
     if not copied and type(writefile) == "function" then
         copied = pcall(writefile, "neoel-recorder.txt", dump)
         btn.Text = copied and "Saved neoel-recorder.txt" or "Copy failed"
     else
-        btn.Text = copied and ("Copied " .. tostring(#logs) .. " logs, paste to Muse") or "Copy failed"
+        btn.Text = copied and ("Copied part 1/" .. tostring(#chunks)) or "Copy failed"
     end
 end)
