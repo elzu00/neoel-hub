@@ -1830,6 +1830,95 @@ MainTab:CreateButton({
     end,
 })
 
+local MarketTab = Window:CreateTab("Market", 4483362458)
+MarketTab:CreateSection("Auto Buy")
+local MarketSettings = {
+    BuyFruit = false,
+    BuyEgg = false,
+    BuyPet = false,
+    Mutation = "Any mutation",
+    MaxPrice = 1000000,
+    AutoBuy = false,
+}
+MarketTab:CreateToggle({
+    Name = "Buy Fruit",
+    CurrentValue = false,
+    Callback = function(value) MarketSettings.BuyFruit = value end,
+})
+MarketTab:CreateToggle({
+    Name = "Buy Egg",
+    CurrentValue = false,
+    Callback = function(value) MarketSettings.BuyEgg = value end,
+})
+MarketTab:CreateToggle({
+    Name = "Buy Pet",
+    CurrentValue = false,
+    Callback = function(value) MarketSettings.BuyPet = value end,
+})
+local marketMutationOptions = { "Any mutation" }
+for _, info in ipairs(MutationList) do
+    table.insert(marketMutationOptions, info.Name)
+end
+MarketTab:CreateDropdown({
+    Name = "Mutation to Buy",
+    Options = marketMutationOptions,
+    CurrentOption = { "Any mutation" },
+    MultipleOptions = false,
+    Callback = function(option)
+        MarketSettings.Mutation = type(option) == "table" and option[1] or option
+    end,
+})
+MarketTab:CreateSlider({
+    Name = "Max Price",
+    Range = { 1000, 100000000 },
+    Increment = 1000,
+    CurrentValue = 1000000,
+    Callback = function(value) MarketSettings.MaxPrice = value end,
+})
+MarketTab:CreateToggle({
+    Name = "Auto Buy",
+    CurrentValue = false,
+    Callback = function(value)
+        MarketSettings.AutoBuy = value
+        Notify("Market", "Auto Buy: " .. tostring(value), 2)
+        if value then
+            task.spawn(function()
+                while MarketSettings.AutoBuy and Generation == State.Generation do
+                    local wanted = {}
+                    if MarketSettings.BuyFruit then table.insert(wanted, "Fruit") end
+                    if MarketSettings.BuyEgg then table.insert(wanted, "Egg") end
+                    if MarketSettings.BuyPet then table.insert(wanted, "Pet") end
+                    SetStatus("Status: Market cari " .. table.concat(wanted, ", ")
+                        .. " | " .. tostring(MarketSettings.Mutation)
+                        .. " | max " .. tostring(MarketSettings.MaxPrice))
+                    task.wait(5)
+                end
+            end)
+        end
+    end,
+})
+MarketTab:CreateButton({
+    Name = "Debug Market Remotes",
+    Callback = function()
+        local lines = {}
+        local replicated = game:GetService("ReplicatedStorage")
+        for _, descendant in ipairs(replicated:GetDescendants()) do
+            if descendant:IsA("RemoteEvent") or descendant:IsA("RemoteFunction") then
+                local name = string.lower(descendant.Name)
+                if string.find(name, "market", 1, true)
+                    or string.find(name, "trade", 1, true)
+                    or string.find(name, "buy", 1, true)
+                    or string.find(name, "listing", 1, true) then
+                    table.insert(lines, descendant:GetFullName())
+                end
+            end
+        end
+        local dump = #lines > 0 and table.concat(lines, "\n") or "Tidak ada remote market ditemukan."
+        if type(setclipboard) == "function" then setclipboard(dump) end
+        Notify("Debug Market Remotes", dump, 10)
+    end,
+})
+
 local LogTab = Window:CreateTab("Server Log", 4483362458)
 LogTab:CreateSection("Zone List (this server)")
 for zone = 1, 28 do
