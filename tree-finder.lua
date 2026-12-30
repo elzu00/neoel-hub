@@ -1837,6 +1837,9 @@ local MarketSettings = {
     BuyEgg = false,
     BuyPet = false,
     Mutation = "Any mutation",
+    FruitName = "Any fruit",
+    EggName = "Any egg",
+    PetName = "Any pet",
     MaxPrice = 1000000,
     AutoBuy = false,
 }
@@ -1859,6 +1862,24 @@ local marketMutationOptions = { "Any mutation" }
 for _, info in ipairs(MutationList) do
     table.insert(marketMutationOptions, info.Name)
 end
+MarketTab:CreateDropdown({
+    Name = "Fruit Name",
+    Options = { "Any fruit", "Apple", "Banana", "Strawberry", "Grapes", "Blackberry", "Pear", "Mango", "Pepper", "Pineapple", "Watermelon", "Dragonfruit", "Golden Apple", "Golden Pepper", "Starfruit", "Durian", "Crystal Pomegranate", "Spirit Plum", "Storm Cherry", "Coral Kiwi", "Ember Fig", "Frost Peach", "Star Coconut", "Brass Acorn", "Neon Avocado", "Iron Pinecone", "Plasma Lemon", "Zero-G Melon", "Quantum Berry" },
+    CurrentOption = { "Any fruit" },
+    MultipleOptions = false,
+    Callback = function(option)
+        MarketSettings.FruitName = type(option) == "table" and option[1] or option
+    end,
+})
+MarketTab:CreateDropdown({
+    Name = "Egg Name",
+    Options = { "Any egg", "Moss Egg", "Sand Egg", "Stone Egg", "Wood Egg", "Water Egg", "Ice Egg", "Slime Egg", "Cloud Egg", "Amethyst Egg", "Storm Egg", "Lava Egg", "Obsidian Egg", "Aurora Egg", "Abyss Egg", "Cosmic Egg", "Crystal Egg", "Spirit Egg", "Thunder Egg", "Coral Egg", "Ember Egg", "Glacier Egg", "Nova Egg", "Steam Egg", "Neon Egg", "Mecha Egg", "Cyber Egg", "Orbit Egg", "Quantum Egg" },
+    CurrentOption = { "Any egg" },
+    MultipleOptions = false,
+    Callback = function(option)
+        MarketSettings.EggName = type(option) == "table" and option[1] or option
+    end,
+})
 MarketTab:CreateDropdown({
     Name = "Mutation to Buy",
     Options = marketMutationOptions,
