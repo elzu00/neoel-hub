@@ -1052,7 +1052,9 @@ local function ChopTarget(target)
         local hitbox = target.Instance:FindFirstChild("Hitbox")
         if not rootPart or not hitbox then break end
         local holdCF = hitbox.CFrame * CFrame.new(0, 3, 4)
-        rootPart.CFrame = holdCF
+        if (rootPart.Position - holdCF.Position).Magnitude > 6 then
+            rootPart.CFrame = holdCF
+        end
         rootPart.AssemblyLinearVelocity = Vector3.zero
         rootPart.AssemblyAngularVelocity = Vector3.zero
 
