@@ -65,8 +65,9 @@ local function deepScan()
     end
     return table.concat(lines, "\n")
 end
-local egg = ReplicatedStorage:WaitForChild("EggGame")
-local remotes = egg:WaitForChild("Remotes")
+local egg = ReplicatedStorage:FindFirstChild("EggGame")
+local remotes = egg and egg:FindFirstChild("Remotes")
+if remotes then
 for _, remote in ipairs(remotes:GetChildren()) do
     if remote:IsA("RemoteEvent") then
         local old = remote.FireServer
@@ -93,13 +94,14 @@ for _, remote in ipairs(remotes:GetChildren()) do
         end
     end
 end
+end
 local gui = Instance.new("ScreenGui")
 gui.Name = "NeoelRecorder"
 gui.ResetOnSpawn = false
 gui.DisplayOrder = 999
 local parent = nil
 if type(gethui) == "function" then local ok, g = pcall(gethui); if ok then parent = g end end
-gui.Parent = parent or PlayerGui
+gui.Parent = PlayerGui
 local btn = Instance.new("TextButton")
 btn.Size = UDim2.new(0, 240, 0, 44)
 btn.Position = UDim2.new(0, 16, 0, 16)

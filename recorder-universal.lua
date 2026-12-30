@@ -103,7 +103,7 @@ gui.ResetOnSpawn = false
 gui.DisplayOrder = 999
 local parent = nil
 if type(gethui) == "function" then local ok, g = pcall(gethui); if ok then parent = g end end
-gui.Parent = parent or PlayerGui
+gui.Parent = PlayerGui
 local btn = Instance.new("TextButton")
 btn.Size = UDim2.new(0, 240, 0, 44)
 btn.Position = UDim2.new(0, 16, 0, 16)
