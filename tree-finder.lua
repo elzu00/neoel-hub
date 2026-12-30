@@ -135,8 +135,8 @@ function Window:CreateTab(title)
 end
 
 -- Urutan dari multiplier terendah ke tertinggi.
--- Aurora, Jolly, dan Sugarplum tidak dimasukkan sebagai target pohon:
--- ketiganya tag event/pet khusus, bukan roll mutasi pohon biasa.
+-- Jolly, Aurora, dan Sugarplum dimasukkan sebagai target sesuai update
+-- Christmas Part 2. Giant 1000% juga target mutasi.
 -- Giant 1000% dimasukkan sebagai target mutasi sesuai tampilan di game.
 local MutationData = {
     { Name = "Shiny", Multiplier = 1.4, Odds = "1 in 50" },
@@ -165,7 +165,7 @@ local MutationData = {
 
 local MutationByKey = {}
 for index, data in ipairs(MutationData) do
-    data.Rank = data.Multiplier * 100 + index
+    data.Rank = (data.Multiplier > 0 and data.Multiplier or 160) * 100 + index
     MutationByKey[string.lower(data.Name)] = data
     MutationByKey[string.lower((data.Name:gsub("%s+", "")))] = data
 end
@@ -193,6 +193,7 @@ local Settings = {
     NotifyTree = true,
     ScanInterval = 1.5,
     LogClickJoins = false,
+    AutoBubble = false,
 }
 
 -- Lanjutkan sesi berburu setelah server hop bila script di-queue.
@@ -1389,6 +1390,7 @@ local function FindRayfieldGui()
 end
 
 local Minimized = false
+local DashButton = nil
 local IconGui = Instance.new("ScreenGui")
 IconGui.Name = "NeoelHubIcon"
 IconGui.ResetOnSpawn = false
@@ -1918,7 +1920,7 @@ MarketTab:CreateToggle({
     Callback = function(value) MarketSettings.BuyPet = value end,
 })
 local marketMutationOptions = { "Any mutation" }
-for _, info in ipairs(MutationList) do
+for _, info in ipairs(MutationData) do
     table.insert(marketMutationOptions, info.Name)
 end
 MarketTab:CreateDropdown({
