@@ -1695,6 +1695,35 @@ MainTab:CreateSlider({
 MainTab:CreateSection("Utility")
 
 MainTab:CreateToggle({
+    Name = "Auto Bubble (Training)",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.AutoBubble = value
+        Notify("Neoel Hub", "Auto Bubble: " .. tostring(value), 2)
+        if value then
+            task.spawn(function()
+                while Settings.AutoBubble and Generation == State.Generation do
+                    for _, descendant in ipairs(Workspace:GetDescendants()) do
+                        if not Settings.AutoBubble then break end
+                        local name = string.lower(descendant.Name)
+                        if descendant:IsA("ProximityPrompt")
+                            and (string.find(name, "bubble", 1, true)
+                                or string.find(name, "train", 1, true)) then
+                            pcall(function()
+                                fireproximityprompt(descendant, descendant.HoldDuration)
+                            end)
+                        elseif descendant:IsA("ClickDetector")
+                            and string.find(name, "bubble", 1, true) then
+                            pcall(function() fireclickdetector(descendant) end)
+                        end
+                    end
+                    task.wait(1)
+                end
+            end)
+        end
+    end,
+})
+MainTab:CreateToggle({
     Name = "Anti-AFK",
     CurrentValue = false,
     Callback = function(value)
