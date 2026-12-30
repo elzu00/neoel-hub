@@ -79,30 +79,25 @@ pcall(function()
     if remotes then
         for _, remote in ipairs(remotes:GetChildren()) do
             if remote:IsA("RemoteEvent") then
-                local old = remote.FireServer
-                remote.FireServer = function(self, ...)
-                    local parts = {}
-                    for i, a in ipairs({...}) do parts[i] = fmt(a) end
-                    logs[#logs + 1] = "FireServer " .. remote.Name .. "(" .. table.concat(parts, ", ") .. ")"
-                    return old(self, ...)
-                end
                 remote.OnClientEvent:Connect(function(...)
                     local parts = {}
                     for i, a in ipairs({...}) do parts[i] = fmt(a) end
                     logs[#logs + 1] = "OnClientEvent " .. remote.Name .. "(" .. table.concat(parts, ", ") .. ")"
                 end)
-            elseif remote:IsA("RemoteFunction") then
-                local old = remote.InvokeServer
-                remote.InvokeServer = function(self, ...)
-                    local parts = {}
-                    for i, a in ipairs({...}) do parts[i] = fmt(a) end
-                    logs[#logs + 1] = "InvokeServer " .. remote.Name .. "(" .. table.concat(parts, ", ") .. ")"
-                    local result = old(self, ...)
-                    logs[#logs + 1] = "InvokeResult " .. remote.Name .. " = " .. fmt(result)
-                    return result
-                end
             end
         end
+    end
+    if type(hookmetamethod) == "function" and type(getnamecallmethod) == "function" then
+        local oldNamecall
+        oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
+            local method = getnamecallmethod()
+            if (method == "FireServer" or method == "InvokeServer") and typeof(self) == "Instance" then
+                local parts = {}
+                for i, a in ipairs({...}) do parts[i] = fmt(a) end
+                logs[#logs + 1] = method .. " " .. self:GetFullName() .. "(" .. table.concat(parts, ", ") .. ")"
+            end
+            return oldNamecall(self, ...)
+        end)
     end
 end)
 task.spawn(function()
