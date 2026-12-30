@@ -1,4 +1,4 @@
--- [[ DAXH HUB - TREE FINDER ]]
+-- [[ NEOEL HUB - TREE FINDER ]]
 -- Game: Chop a Tree and Grow an Egg (CloudyHouse Studio)
 -- Daftar mutasi mengikuti data game per 28-29 Desember 2026.
 -- Auto Teleport dan Auto Server Hop selalu mati saat script baru dijalankan.
@@ -17,8 +17,8 @@ local LocalPlayer = Players.LocalPlayer
 local SCRIPT_URL = "https://raw.githubusercontent.com/elzu00/neoel-hub/main/tree-finder.lua"
 
 -- Matikan loop dari run sebelumnya kalau script dijalankan ulang.
-local State = getgenv().DAXH_TREE_FINDER or {}
-getgenv().DAXH_TREE_FINDER = State
+local State = getgenv().NEOEL_TREE_FINDER or {}
+getgenv().NEOEL_TREE_FINDER = State
 State.Generation = (State.Generation or 0) + 1
 local Generation = State.Generation
 
@@ -200,7 +200,7 @@ local ResumeSearch = false
 pcall(function()
     local joinData = LocalPlayer:GetJoinData()
     local teleportData = joinData and joinData.TeleportData
-    if type(teleportData) == "table" and teleportData.DAXH_TREE_FINDER then
+    if type(teleportData) == "table" and teleportData.NEOEL_TREE_FINDER then
         Settings.TargetMutation = teleportData.TargetMutation or Settings.TargetMutation
         Settings.AutoTeleport = teleportData.AutoTeleport == true
         Settings.AutoHop = teleportData.AutoHop == true
@@ -225,8 +225,8 @@ local PrefetchingServers = false
 local Chopping = false
 local HoverLoopRunning = false
 
-local LOG_FOLDER = "DaxhHub"
-local LOG_FILE = "DaxhHub/server-log.json"
+local LOG_FOLDER = "NeoelHub"
+local LOG_FILE = "NeoelHub/server-log.json"
 local MAX_LOG_ENTRIES = 30
 local VISIBLE_LOG_ENTRIES = 15
 
@@ -960,7 +960,7 @@ local function ServerHop()
 
             local options = Instance.new("TeleportOptions")
             options:SetTeleportData({
-                DAXH_TREE_FINDER = true,
+                NEOEL_TREE_FINDER = true,
                 TargetMutation = Settings.TargetMutation,
                 AutoTeleport = Settings.AutoTeleport,
                 AutoHop = Settings.AutoHop,
@@ -969,7 +969,7 @@ local function ServerHop()
             })
 
             Notify(
-                "Daxh Hub",
+                "Neoel Hub",
                 "Pindah ke server " .. ShortJobId(bestServer.id) .. "...",
                 2
             )
@@ -1230,7 +1230,7 @@ local function HandleScan()
                 and (" Terbaik di sini: " .. bestOverall.Mutation .. ".")
                 or " Belum ada mutasi terdeteksi."
             Notify(
-                "Daxh Hub",
+                "Neoel Hub",
                 "Target " .. Settings.TargetMutation
                     .. " tidak ada di server "
                     .. ShortJobId(game.JobId) .. "." .. bestText
@@ -1295,7 +1295,7 @@ local function StartSearch()
         PrefetchNextServers()
     end
     Notify(
-        "Daxh Hub",
+        "Neoel Hub",
         "Scanning server " .. ShortJobId(game.JobId) .. "...",
         2
     )
@@ -1304,7 +1304,7 @@ local function StartSearch()
         while Settings.Searching and Generation == State.Generation do
             local ok, err = pcall(HandleScan)
             if not ok then
-                warn("[DAXH HUB] Scan error:", err)
+                warn("[NEOEL HUB] Scan error:", err)
             end
             task.wait(Settings.ScanInterval)
         end
@@ -1771,7 +1771,7 @@ MainTab:CreateButton({
         task.spawn(function()
             local ok, err = pcall(HandleScan)
             if not ok then
-                warn("[DAXH HUB] Scan error:", err)
+                warn("[NEOEL HUB] Scan error:", err)
             end
         end)
     end,
@@ -2057,7 +2057,7 @@ for index = 1, VISIBLE_LOG_ENTRIES do
                     Notify("Neoel Hub", "Anda sudah di server ini.", 2)
                 else
                     Notify(
-                        "Daxh Hub",
+                        "Neoel Hub",
                         "Join server " .. ShortJobId(entry.JobId) .. "...",
                         2
                     )
@@ -2069,7 +2069,7 @@ for index = 1, VISIBLE_LOG_ENTRIES do
             elseif type(setclipboard) == "function" then
                 setclipboard(entry.JobId)
                 Notify(
-                    "Daxh Hub",
+                    "Neoel Hub",
                     "ID server " .. ShortJobId(entry.JobId) .. " disalin.",
                     2
                 )
