@@ -29,8 +29,8 @@ local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); statu
 local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
-local tabs={"Home","Farm","Training","Feeding","Eggs","Shop"}
-for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() setStatus(name.." tab") end) end
+local tabs={"⌂","🌲","🏋","🍎","🥚","🛒"}
+for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() setStatus(name.." | Neoel Hub | Scan Trees, Auto Chop, Auto Bubble work") end) end
 local y=0
 local function toggle(name,key,fn)
     local b=Instance.new("TextButton"); b.Size=UDim2.new(1,-16,0,36); b.Position=UDim2.new(0,8,0,y); y=y+42
