@@ -29,8 +29,8 @@ local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); statu
 local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
-local tabs={"⌂","🌲","🏋","🥚","🛒","🌐","🎯"}
-for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() local pages={"Home","Farm","Training","Eggs","Shop","Server","Filter"}; curPage=pages[i]; local yy=0; for _,b in ipairs(pageBtns) do if b:GetAttribute("Page")==curPage then b.Visible=true; b.Position=UDim2.new(0,8,0,yy); yy=yy+42 else b.Visible=false end end; setStatus(curPage) end) end
+local tabs={"⌂","🌲","🏋","🛒","🌐","🎯"}
+for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() local pages={"Home","Farm","Training","Shop","Server","Filter"}; curPage=pages[i]; local yy=0; for _,b in ipairs(pageBtns) do if b:GetAttribute("Page")==curPage then b.Visible=true; b.Position=UDim2.new(0,8,0,yy); yy=yy+42 else b.Visible=false end end; setStatus(curPage) end) end
 local y=0; local pageBtns={}; local curPage="Farm"
 local nextPage="Farm"
 local function toggle(name,key,fn)
@@ -101,7 +101,7 @@ end
 nextPage="Farm"; toggle("Auto Chop","AutoChop",function(on) if on then task.spawn(chopLoop) end end)
 toggle("Mutation Only","MutationOnly")
 toggle("Auto Collect Fruit","AutoCollect",function(on) if on then task.spawn(collectLoop) end end)
-nextPage="Eggs"; toggle("Equip Best Pets","EquipBest",function(on) if on then task.spawn(function() while Settings.EquipBest do pcall(function() Remotes.EquipBestPets:FireServer() end); task.wait(1.5) end end) end end)
+nextPage="Farm"; toggle("Equip Best Pets","EquipBest",function(on) if on then task.spawn(function() while Settings.EquipBest do pcall(function() Remotes.EquipBestPets:FireServer() end); task.wait(1.5) end end) end end)
 nextPage="Training"; toggle("No Collision","NoCollision",function(on) if on then task.spawn(function() while Settings.NoCollision do local c=LocalPlayer.Character; if c then for _,d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then d.CanCollide=false end end end; task.wait(0.5) end end) end end)
 toggle("Anti-AFK","AntiAFK",function(on) if on then task.spawn(function() local vu=game:GetService("VirtualUser"); while Settings.AntiAFK do pcall(function() vu:CaptureController(); vu:ClickButton2(Vector2.new()) end); task.wait(60) end end) end end)
 
