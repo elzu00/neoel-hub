@@ -4,8 +4,10 @@ local VirtualInputManager = game:GetService("VirtualInputManager")
 local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 
-local State = getgenv().NEOEL_SPEAR or {}
-getgenv().NEOEL_SPEAR = State
+local Env = {}
+pcall(function() Env = getgenv() end)
+local State = Env.NEOEL_SPEAR or {}
+Env.NEOEL_SPEAR = State
 State.Generation = (State.Generation or 0) + 1
 local Generation = State.Generation
 local Enabled = false
@@ -18,6 +20,9 @@ gui.DisplayOrder = 999
 local parent = nil
 if type(gethui) == "function" then local ok,g = pcall(gethui); if ok then parent = g end end
 gui.Parent = parent or PlayerGui
+for _, old in ipairs((parent or PlayerGui):GetChildren()) do
+    if old.Name == "NeoelSpearPerfect" and old ~= gui then old:Destroy() end
+end
 
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 170, 0, 44)
@@ -35,7 +40,7 @@ dash.Size = UDim2.new(0, 36, 0, 44)
 dash.Position = UDim2.new(0, 190, 0.5, -22)
 dash.BackgroundColor3 = Color3.fromRGB(20,20,28)
 dash.TextColor3 = Color3.fromRGB(255,255,255)
-dash.Text = "—"
+dash.Text = "-"
 dash.TextSize = 18
 dash.Font = Enum.Font.GothamBold
 dash.Parent = gui
@@ -45,7 +50,7 @@ local icon = Instance.new("TextButton")
 icon.Size = UDim2.new(0, 52, 0, 52)
 icon.Position = UDim2.new(0, 16, 0.5, -26)
 icon.BackgroundColor3 = Color3.fromRGB(20,20,28)
-icon.Text = "🎯"
+icon.Text = "AP"
 icon.TextSize = 24
 icon.Visible = false
 icon.Parent = gui
