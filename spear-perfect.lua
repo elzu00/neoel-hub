@@ -9,7 +9,7 @@ getgenv().NEOEL_SPEAR = State
 State.Generation = (State.Generation or 0) + 1
 local Generation = State.Generation
 local Enabled = false
-local Threshold = 98
+local Threshold = 99
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "NeoelSpearPerfect"
@@ -47,18 +47,6 @@ local function readPercent()
             if n then
                 local value = tonumber(n)
                 if value and value <= 100 and (not best or value > best) then best = value end
-            end
-        end
-        -- Cadangan: bar pengisi dengan Scale Y/X mendekati penuh.
-        if descendant:IsA("Frame") and descendant.Visible then
-            local name = string.lower(descendant.Name)
-            if string.find(name, "fill", 1, true) or string.find(name, "bar", 1, true)
-                or string.find(name, "power", 1, true) then
-                local scale = math.max(descendant.Size.Y.Scale, descendant.Size.X.Scale)
-                if scale > 0.5 and scale <= 1 then
-                    local value = math.floor(scale * 100)
-                    if not best or value > best then best = value end
-                end
             end
         end
     end
