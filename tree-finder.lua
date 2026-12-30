@@ -1864,7 +1864,7 @@ for _, info in ipairs(MutationList) do
 end
 MarketTab:CreateDropdown({
     Name = "Fruit Name",
-    Options = { "Any fruit", "Apple", "Banana", "Strawberry", "Grapes", "Blackberry", "Pear", "Mango", "Pepper", "Pineapple", "Watermelon", "Dragonfruit", "Golden Apple", "Golden Pepper", "Starfruit", "Durian", "Crystal Pomegranate", "Spirit Plum", "Storm Cherry", "Coral Kiwi", "Ember Fig", "Frost Peach", "Star Coconut", "Brass Acorn", "Neon Avocado", "Iron Pinecone", "Plasma Lemon", "Zero-G Melon", "Quantum Berry" },
+    Options = { "Any fruit", "Apple", "Banana", "Strawberry", "Grapes", "Blackberry", "Pear", "Mango", "Pepper", "Pineapple", "Watermelon", "Dragonfruit", "Golden Apple", "Golden Pepper", "Starfruit", "Durian", "Crystal Pomegranate", "Spirit Plum", "Storm Cherry", "Coral Kiwi", "Ember Fig", "Frost Peach", "Star Coconut", "Brass Acorn", "Neon Avocado", "Iron Pinecone", "Plasma Lemon", "Zero-G Melon", "Quantum Berry", "Gravity Papaya" },
     CurrentOption = { "Any fruit" },
     MultipleOptions = false,
     Callback = function(option)
@@ -1873,7 +1873,7 @@ MarketTab:CreateDropdown({
 })
 MarketTab:CreateDropdown({
     Name = "Egg Name",
-    Options = { "Any egg", "Moss Egg", "Sand Egg", "Stone Egg", "Wood Egg", "Water Egg", "Ice Egg", "Slime Egg", "Cloud Egg", "Amethyst Egg", "Storm Egg", "Lava Egg", "Obsidian Egg", "Aurora Egg", "Abyss Egg", "Cosmic Egg", "Crystal Egg", "Spirit Egg", "Thunder Egg", "Coral Egg", "Ember Egg", "Glacier Egg", "Nova Egg", "Steam Egg", "Neon Egg", "Mecha Egg", "Cyber Egg", "Orbit Egg", "Quantum Egg" },
+    Options = { "Any egg", "Moss Egg", "Sand Egg", "Stone Egg", "Wood Egg", "Water Egg", "Ice Egg", "Slime Egg", "Cloud Egg", "Amethyst Egg", "Storm Egg", "Lava Egg", "Obsidian Egg", "Aurora Egg", "Abyss Egg", "Cosmic Egg", "Crystal Egg", "Spirit Egg", "Thunder Egg", "Coral Egg", "Ember Egg", "Glacier Egg", "Nova Egg", "Steam Egg", "Neon Egg", "Mecha Egg", "Cyber Egg", "Orbit Egg", "Quantum Egg", "Black Hole Egg" },
     CurrentOption = { "Any egg" },
     MultipleOptions = false,
     Callback = function(option)
@@ -1882,7 +1882,7 @@ MarketTab:CreateDropdown({
 })
 MarketTab:CreateDropdown({
     Name = "Pet Name",
-    Options = { "Any pet", "Cosmic Aurora Whale" },
+    Options = { "Any pet", "Cosmic Aurora Whale", "Planetback Turtle", "Starlure Anglerfish", "Black Hole Cyclops", "Cosmic Black Hole Cyclops" },
     CurrentOption = { "Any pet" },
     MultipleOptions = false,
     Callback = function(option)
