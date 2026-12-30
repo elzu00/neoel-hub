@@ -157,7 +157,10 @@ local MutationData = {
     { Name = "Astral", Multiplier = 40, Odds = "1 in 11,520" },
     { Name = "Nebula", Multiplier = 45, Odds = "1 in 16,320" },
     { Name = "Divine", Multiplier = 50, Odds = "1 in 23,040" },
+    { Name = "Jolly", Multiplier = 75, Odds = "Save the Snowman reward" },
     { Name = "Glitched", Multiplier = 100, Odds = "1 in 10,000,000, secret" },
+    { Name = "Aurora", Multiplier = 150, Odds = "Cosmic Aurora Whale exclusive" },
+    { Name = "Sugarplum", Multiplier = 0, Odds = "Christmas Part 2, multiplier unpublished" },
 }
 
 local MutationByKey = {}
