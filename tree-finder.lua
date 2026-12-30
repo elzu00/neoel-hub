@@ -1903,6 +1903,10 @@ local MarketSettings = {
     PetName = "Any pet",
     MaxPrice = 1000000,
     AutoBuy = false,
+    MaxQuantity = 1,
+    MaxTotalSpend = 1000000,
+    ConfirmBeforeBuy = true,
+    ExactMatchOnly = true,
 }
 MarketTab:CreateToggle({
     Name = "Buy Fruit",
@@ -1966,12 +1970,44 @@ MarketTab:CreateSlider({
     CurrentValue = 1000000,
     Callback = function(value) MarketSettings.MaxPrice = value end,
 })
+MarketTab:CreateSlider({
+    Name = "Max Quantity",
+    Range = { 1, 10 },
+    Increment = 1,
+    CurrentValue = 1,
+    Callback = function(value) MarketSettings.MaxQuantity = value end,
+})
+MarketTab:CreateSlider({
+    Name = "Max Total Spend",
+    Range = { 1000, 100000000 },
+    Increment = 1000,
+    CurrentValue = 1000000,
+    Callback = function(value) MarketSettings.MaxTotalSpend = value end,
+})
+MarketTab:CreateToggle({
+    Name = "Confirm Before Buy",
+    CurrentValue = true,
+    Callback = function(value) MarketSettings.ConfirmBeforeBuy = value end,
+})
+MarketTab:CreateToggle({
+    Name = "Exact Match Only",
+    CurrentValue = true,
+    Callback = function(value) MarketSettings.ExactMatchOnly = value end,
+})
 MarketTab:CreateToggle({
     Name = "Auto Buy",
     CurrentValue = false,
     Callback = function(value)
         MarketSettings.AutoBuy = value
-        Notify("Market", "Auto Buy: " .. tostring(value), 2)
+        if value and MarketSettings.ExactMatchOnly
+            and not MarketSettings.BuyFruit and not MarketSettings.BuyEgg and not MarketSettings.BuyPet then
+            Notify("Market", "Pilih Buy Fruit, Egg, atau Pet dulu. Auto Buy tidak jalan.", 4)
+            MarketSettings.AutoBuy = false
+            return
+        end
+        Notify("Market", "Auto Buy: " .. tostring(value)
+            .. " | max " .. tostring(MarketSettings.MaxQuantity)
+            .. " item | total max " .. tostring(MarketSettings.MaxTotalSpend), 3)
         if value then
             task.spawn(function()
                 while MarketSettings.AutoBuy and Generation == State.Generation do
