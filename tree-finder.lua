@@ -1718,6 +1718,50 @@ MainTab:CreateButton({
     end,
 })
 
+MainTab:CreateSection("Utility")
+MainTab:CreateButton({
+    Name = "Scan Mutasi",
+    Callback = function()
+        local ok, bestOverall, bestMatch = pcall(ScanTrees)
+        if ok and bestOverall then
+            Notify("Scan Mutasi", "Best: " .. bestOverall.Mutation .. " di " .. tostring(bestOverall.Zone), 5)
+        else
+            Notify("Scan Mutasi", "Tidak ada mutasi terdeteksi.", 3)
+        end
+        pcall(HandleScan)
+    end,
+})
+MainTab:CreateButton({
+    Name = "Speed 100",
+    Callback = function()
+        local character = LocalPlayer.Character
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+        if humanoid then humanoid.WalkSpeed = 100 end
+    end,
+})
+MainTab:CreateButton({
+    Name = "Jump 120",
+    Callback = function()
+        local character = LocalPlayer.Character
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid.UseJumpPower = true
+            humanoid.JumpPower = 120
+        end
+    end,
+})
+MainTab:CreateButton({
+    Name = "Reset Speed",
+    Callback = function()
+        local character = LocalPlayer.Character
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid.WalkSpeed = 16
+            humanoid.JumpPower = 50
+        end
+    end,
+})
+
 MainTab:CreateButton({
     Name = "Debug Nearest Tree",
     Callback = function()
