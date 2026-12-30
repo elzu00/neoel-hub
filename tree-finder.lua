@@ -1808,6 +1808,100 @@ MainTab:CreateToggle({
         end
     end,
 })
+MainTab:CreateToggle({
+    Name = "Equip Best Pets",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.EquipBestPets = value
+        task.spawn(function()
+            while Settings.EquipBestPets and Generation == State.Generation do
+                pcall(function()
+                    local remotes = game:GetService("ReplicatedStorage"):WaitForChild("EggGame"):WaitForChild("Remotes")
+                    local remote = remotes:FindFirstChild("EquipBestPets")
+                    if remote then
+                        if remote:IsA("RemoteEvent") then remote:FireServer()
+                        elseif remote:IsA("RemoteFunction") then remote:InvokeServer() end
+                    end
+                end)
+                task.wait(1.5)
+            end
+        end)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "Auto Upgrade Pen",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.AutoUpgradePen = value
+        task.spawn(function()
+            while Settings.AutoUpgradePen and Generation == State.Generation do
+                pcall(function()
+                    local remotes = game:GetService("ReplicatedStorage"):WaitForChild("EggGame"):WaitForChild("Remotes")
+                    local remote = remotes:FindFirstChild("UpgradePen")
+                    if remote then
+                        if remote:IsA("RemoteEvent") then remote:FireServer()
+                        elseif remote:IsA("RemoteFunction") then remote:InvokeServer() end
+                    end
+                end)
+                task.wait(1.5)
+            end
+        end)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "Auto Upgrade Training",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.AutoUpgradeTraining = value
+        task.spawn(function()
+            while Settings.AutoUpgradeTraining and Generation == State.Generation do
+                pcall(function()
+                    local remotes = game:GetService("ReplicatedStorage"):WaitForChild("EggGame"):WaitForChild("Remotes")
+                    local remote = remotes:FindFirstChild("TrainUpgrade")
+                    if remote then
+                        if remote:IsA("RemoteEvent") then remote:FireServer()
+                        elseif remote:IsA("RemoteFunction") then remote:InvokeServer() end
+                    end
+                end)
+                task.wait(1.5)
+            end
+        end)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "Auto Collect Fallen Fruit",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.AutoCollectFruit = value
+        Notify("Neoel Hub", "Auto Collect Fruit: " .. tostring(value), 2)
+        task.spawn(function()
+            while Settings.AutoCollectFruit and Generation == State.Generation do
+                local folder = Workspace:FindFirstChild("GroundFruits")
+                if folder then
+                    for _, fruit in ipairs(folder:GetChildren()) do
+                        if not Settings.AutoCollectFruit then break end
+                        if fruit:IsA("Model") then
+                            local part = fruit:FindFirstChildWhichIsA("BasePart", true)
+                            local char = LocalPlayer.Character
+                            local root = char and char:FindFirstChild("HumanoidRootPart")
+                            if part and root then
+                                root.CFrame = part.CFrame * CFrame.new(0, 3, 4)
+                                task.wait(0.3)
+                                for _, d in ipairs(fruit:GetDescendants()) do
+                                    if d:IsA("ProximityPrompt") then
+                                        pcall(function() fireproximityprompt(d, d.HoldDuration) end)
+                                    end
+                                end
+                            end
+                        end
+                        task.wait(0.5)
+                    end
+                end
+                task.wait(1)
+            end
+        end)
+    end,
+})
 MainTab:CreateButton({
     Name = "Stop Everything",
     Callback = function()
