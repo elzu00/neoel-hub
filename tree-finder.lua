@@ -1525,7 +1525,7 @@ MainTab:CreateDropdown({
 })
 
 local ZoneOptions = { "Auto" }
-for zone = 1, 28 do
+for zone = 1, 29 do
     table.insert(ZoneOptions, tostring(zone))
 end
 MainTab:CreateDropdown({
@@ -1951,7 +1951,7 @@ MarketTab:CreateButton({
 
 local LogTab = Window:CreateTab("Server Log", 4483362458)
 LogTab:CreateSection("Zone List (this server)")
-for zone = 1, 28 do
+for zone = 1, 29 do
     local zoneName = "Zone" .. zone
     ZoneLabels[zoneName] = LogTab:CreateLabel(zoneName .. " | waiting scan...")
 end
