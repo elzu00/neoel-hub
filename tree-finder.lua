@@ -931,7 +931,11 @@ local function PrefetchNextServers()
 end
 
 local function ServerHop()
-    if Hopping or os.clock() - LastHopAt < 15 then
+    if Hopping then
+        return
+    end
+    if os.clock() - LastHopAt < 15 then
+        Notify("Neoel Hub", "Tunggu cooldown hop...", 2)
         return
     end
 
@@ -969,12 +973,23 @@ local function ServerHop()
                 "Pindah ke server " .. ShortJobId(bestServer.id) .. "...",
                 2
             )
-            TeleportService:TeleportToPlaceWithServer(
-                game.PlaceId,
-                bestServer.id,
-                LocalPlayer,
-                options
-            )
+            local ok, err = pcall(function()
+                TeleportService:TeleportToPlaceInstance(
+                    game.PlaceId,
+                    bestServer.id,
+                    LocalPlayer,
+                    nil,
+                    options
+                )
+            end)
+            if not ok then
+                warn("[Neoel Hub] ServerHop:", err)
+                Notify("Neoel Hub", "Hop gagal, coba server acak...", 3)
+                pcall(function()
+                    TeleportService:Teleport(game.PlaceId, LocalPlayer, options)
+                end)
+                Hopping = false
+            end
         else
             Notify("Neoel Hub", "Server kosong tidak ditemukan.", 3)
             Hopping = false
