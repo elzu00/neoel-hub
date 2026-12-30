@@ -24,13 +24,13 @@ local function drag(obj)
  UIS.InputChanged:Connect(function(i) if dragging and (i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseMovement) then local d=i.Position-startPos; obj.Position=UDim2.new(startObj.X.Scale,startObj.X.Offset+d.X,startObj.Y.Scale,startObj.Y.Offset+d.Y) end end)
  UIS.InputEnded:Connect(function(i) if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then dragging=false end end)
 end
-drag(frame); drag(icon)
+title.Active=true; drag(title); drag(icon)
 local status=Instance.new("TextLabel"); status.Size=UDim2.new(1,-16,0,40); status.Position=UDim2.new(0,8,0,36); status.BackgroundTransparency=1; status.Text="Status: ready"; status.TextColor3=Color3.fromRGB(255,90,90); status.Font=Enum.Font.Gotham; status.TextSize=13; status.TextWrapped=true; status.Parent=frame
 local function setStatus(s) status.Text="Status: "..s end
 local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-110,1,-84); scroll.Position=UDim2.new(0,110,0,84); scroll.BackgroundTransparency=1; scroll.BorderSizePixel=0; scroll.ScrollBarThickness=6; scroll.CanvasSize=UDim2.new(0,0,0,700); scroll.Parent=frame
 
 local tabs={"⌂","🌲","🏋","🌐","🎯"}
-for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=14; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() local pages={"Home","Farm","Training","Server","Filter"}; curPage=pages[i]; local yy=0; for _,b in ipairs(pageBtns) do if b:GetAttribute("Page")==curPage then b.Visible=true; b.Position=UDim2.new(0,8,0,yy); yy=yy+42 else b.Visible=false end end; setStatus(curPage) end) end
+for i,name in ipairs(tabs) do local t=Instance.new("TextButton"); t.Size=UDim2.new(0,102,0,36); t.Position=UDim2.new(0,4,0,84+(i-1)*42); t.BackgroundColor3=i==2 and Color3.fromRGB(34,7,11) or Color3.fromRGB(20,8,11); t.TextColor3=Color3.new(1,1,1); t.Font=Enum.Font.GothamBold; t.TextSize=22; t.ZIndex=10; t.Text=name; t.Parent=frame; Instance.new("UICorner",t).CornerRadius=UDim.new(0,8); t.MouseButton1Click:Connect(function() local pages={"Home","Farm","Training","Server","Filter"}; curPage=pages[i]; local yy=0; for _,b in ipairs(pageBtns) do if b:GetAttribute("Page")==curPage then b.Visible=true; b.Position=UDim2.new(0,8,0,yy); yy=yy+42 else b.Visible=false end end; setStatus(curPage) end) end
 local y=0; local pageBtns={}; local curPage="Farm"
 local nextPage="Farm"
 local function toggle(name,key,fn)
