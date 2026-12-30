@@ -65,7 +65,7 @@ button.MouseButton1Click:Connect(function()
                     lastTap = os.clock()
                     tapCenter()
                 end
-                task.wait(0.03)
+                task.wait()
             end
         end)
     end
