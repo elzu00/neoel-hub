@@ -91,7 +91,7 @@ pcall(function()
         local oldNamecall
         oldNamecall = hookmetamethod(game, "__namecall", function(self, ...)
             local method = getnamecallmethod()
-            if (method == "FireServer" or method == "InvokeServer") and typeof(self) == "Instance" then
+            if (method == "FireServer" or method == "InvokeServer") and typeof(self) == "Instance" and string.find(self:GetFullName(), "EggGame", 1, true) then
                 local parts = {}
                 for i, a in ipairs({...}) do parts[i] = fmt(a) end
                 logs[#logs + 1] = method .. " " .. self:GetFullName() .. "(" .. table.concat(parts, ", ") .. ")"
