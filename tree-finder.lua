@@ -1894,6 +1894,7 @@ MainTab:CreateButton({
 local MarketTab = Window:CreateTab("Market", 4483362458)
 MarketTab:CreateSection("Auto Buy")
 local MarketSettings = {
+    Category = "Fruit",
     BuyFruit = false,
     BuyEgg = false,
     BuyPet = false,
@@ -1908,6 +1909,20 @@ local MarketSettings = {
     ConfirmBeforeBuy = true,
     ExactMatchOnly = true,
 }
+MarketTab:CreateDropdown({
+    Name = "Category to Buy",
+    Options = { "Fruit", "Egg", "Pet" },
+    CurrentOption = { "Fruit" },
+    MultipleOptions = false,
+    Callback = function(option)
+        local selected = type(option) == "table" and option[1] or option
+        MarketSettings.Category = selected
+        MarketSettings.BuyFruit = selected == "Fruit"
+        MarketSettings.BuyEgg = selected == "Egg"
+        MarketSettings.BuyPet = selected == "Pet"
+        Notify("Market", "Category: " .. tostring(selected), 2)
+    end,
+})
 MarketTab:CreateToggle({
     Name = "Buy Fruit",
     CurrentValue = false,
