@@ -1048,15 +1048,8 @@ local function ChopTarget(target)
             if not current then break end
         end
 
-        local rootPart = GetRootPart()
         local hitbox = target.Instance:FindFirstChild("Hitbox")
-        if not rootPart or not hitbox then break end
-        local holdCF = hitbox.CFrame * CFrame.new(0, 3, 4)
-        if (rootPart.Position - holdCF.Position).Magnitude > 6 then
-            rootPart.CFrame = holdCF
-        end
-        rootPart.AssemblyLinearVelocity = Vector3.zero
-        rootPart.AssemblyAngularVelocity = Vector3.zero
+        if not hitbox then break end
 
         tool = tool and tool.Parent == LocalPlayer.Character and tool or EquipAxe()
         if tool then
