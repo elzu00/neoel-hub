@@ -80,7 +80,8 @@ end
 local function readPercent()
     local best = nil
     for _, descendant in ipairs(PlayerGui:GetDescendants()) do
-        if descendant:IsA("TextLabel") or descendant:IsA("TextButton") then
+        if (descendant:IsA("TextLabel") or descendant:IsA("TextButton")) and descendant.Visible
+            and not descendant:IsDescendantOf(gui) then
             local n = string.match(descendant.Text or "", "(%d+)%%")
             if n then
                 local value = tonumber(n)
@@ -97,13 +98,15 @@ button.MouseButton1Click:Connect(function()
     if Enabled then
         task.spawn(function()
             local lastTap = 0
+            local prev = nil
             while Enabled and Generation == State.Generation do
                 local percent = readPercent()
                 button.Text = "Auto Perfect: ON " .. tostring(percent or "-") .. "%" 
-                if percent and percent >= Threshold and os.clock() - lastTap > 1 then
+                if percent and prev and prev >= 85 and prev < 99 and percent >= Threshold and os.clock() - lastTap > 1 then
                     lastTap = os.clock()
                     tapCenter()
                 end
+                prev = percent
                 task.wait()
             end
         end)
