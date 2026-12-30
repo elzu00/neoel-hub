@@ -1740,6 +1740,88 @@ MainTab:CreateToggle({
         end
     end,
 })
+MainTab:CreateDropdown({
+    Name = "Travel Method",
+    Options = { "Instant", "Reset" },
+    CurrentOption = { "Instant" },
+    Callback = function(value)
+        local v = type(value) == "table" and value[1] or value
+        Settings.TravelMethod = v
+        Notify("Neoel Hub", "Travel Method: " .. tostring(v), 2)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "Auto Zone",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.AutoZone = value
+        if value then Settings.Zone = "Auto" end
+        Notify("Neoel Hub", "Auto Zone: " .. tostring(value), 2)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "Chop Lower Zones For Mutations",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.ChopLowerZones = value
+        Notify("Neoel Hub", "Chop Lower Zones: " .. tostring(value), 2)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "No Collision While Walking",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.NoCollision = value
+        task.spawn(function()
+            while Settings.NoCollision and Generation == State.Generation do
+                local char = LocalPlayer.Character
+                if char then
+                    for _, part in ipairs(char:GetDescendants()) do
+                        if part:IsA("BasePart") then part.CanCollide = false end
+                    end
+                end
+                task.wait(0.5)
+            end
+        end)
+    end,
+})
+MainTab:CreateToggle({
+    Name = "Auto Train",
+    CurrentValue = false,
+    Callback = function(value)
+        Settings.AutoTrain = value
+        Notify("Neoel Hub", "Auto Train: " .. tostring(value), 2)
+        if value then
+            task.spawn(function()
+                while Settings.AutoTrain and Generation == State.Generation do
+                    for _, descendant in ipairs(Workspace:GetDescendants()) do
+                        if not Settings.AutoTrain then break end
+                        local name = string.lower(descendant.Name)
+                        if descendant:IsA("ProximityPrompt")
+                            and (string.find(name, "train", 1, true) or string.find(name, "bubble", 1, true)) then
+                            pcall(function() fireproximityprompt(descendant, descendant.HoldDuration) end)
+                        end
+                    end
+                    task.wait(1)
+                end
+            end)
+        end
+    end,
+})
+MainTab:CreateButton({
+    Name = "Stop Everything",
+    Callback = function()
+        Settings.AutoChop = false
+        Settings.AutoTeleport = false
+        Settings.AutoServerHop = false
+        Settings.HoverCarry = false
+        Settings.AutoBubble = false
+        Settings.AutoTrain = false
+        Settings.NoCollision = false
+        StopSearch()
+        Notify("Neoel Hub", "Stop Everything", 2)
+    end,
+})
 MainTab:CreateToggle({
     Name = "Anti-AFK",
     CurrentValue = false,
