@@ -108,7 +108,7 @@ local SetRight=SettingsTab:AddRightGroupbox("Credits")
 SetRight:AddLabel("Neoel Hub")
 
 local logoGui=Instance.new("ScreenGui"); logoGui.Name="NeoelLogo"; logoGui.ResetOnSpawn=false; logoGui.DisplayOrder=998; logoGui.Parent=PlayerGui
-local logoBtn=Instance.new("ImageButton"); logoBtn.Size=UDim2.new(0,56,0,56); logoBtn.Position=UDim2.new(0,16,0.5,-28); logoBtn.BackgroundColor3=Color3.fromRGB(24,5,8); logoBtn.Image="rbxassetid://90414991684071"; logoBtn.Parent=logoGui
-Instance.new("UICorner",logoBtn).CornerRadius=UDim.new(0,14); local lglow=Instance.new("UIStroke",logoBtn); lglow.Color=Color3.fromRGB(255,40,50); lglow.Thickness=2; lglow.Transparency=0.35
+local logoBtn=Instance.new("ImageButton"); logoBtn.Size=UDim2.new(0,56,0,56); logoBtn.Position=UDim2.new(0,16,0.5,-28); logoBtn.BackgroundColor3=Color3.fromRGB(24,5,8); logoBtn.Image="rbxassetid://90414991684071"; logoBtn.ImageColor3=Color3.fromRGB(180,10,25); logoBtn.Parent=logoGui
+Instance.new("UICorner",logoBtn).CornerRadius=UDim.new(0,14); local lglow=Instance.new("UIStroke",logoBtn); lglow.Color=Color3.fromRGB(160,0,20); lglow.Thickness=3; lglow.Transparency=0.15
 logoBtn.MouseButton1Click:Connect(function() pcall(function() Library:Toggle() end) end)
 notify("ready, press Scan Trees")
