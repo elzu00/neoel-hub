@@ -74,10 +74,10 @@ end
 nextPage="Farm"; 
 
 local Home=Window:AddTab("Home","home")
-local Farm=Window:AddTab("Farm","tree-pine")
-local Training=Window:AddTab("Training","dumbbell")
-local Server=Window:AddTab("Server","globe")
-local Filter=Window:AddTab("Filter","target")
+local Farm=Window:AddTab("Farm",104203120429693)
+local Training=Window:AddTab("Training",90325747044218)
+local Server=Window:AddTab("Server",71070303277624)
+local Filter=Window:AddTab("Filter",85071566120018)
 local SettingsTab=Window:AddTab("Settings","settings")
 local HomeLeft=Home:AddLeftGroupbox("Neoel Hub")
 HomeLeft:AddButton({Text="Scan Trees",Func=function() local trees=getTrees(); local mutated=0; local best=nil; local rank=0; for _,t in ipairs(trees) do if t.Rank>0 then mutated=mutated+1 end; if t.Rank>rank then rank=t.Rank; best=t end end; notify("Trees="..tostring(#trees).." mutated="..tostring(mutated).." best="..(best and (best.Best.." "..best.Zone) or "none")) end})
