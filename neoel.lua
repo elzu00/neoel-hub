@@ -78,7 +78,6 @@ local Farm=Window:AddTab("Farm",104203120429693)
 local Training=Window:AddTab("Training",90325747044218)
 local Server=Window:AddTab("Server",71070303277624)
 local Filter=Window:AddTab("Filter",85071566120018)
-local SettingsTab=Window:AddTab("Settings","settings")
 local HomeLeft=Home:AddLeftGroupbox("Neoel Hub")
 HomeLeft:AddButton({Text="Scan Trees",Func=function() local trees=getTrees(); local mutated=0; local best=nil; local rank=0; for _,t in ipairs(trees) do if t.Rank>0 then mutated=mutated+1 end; if t.Rank>rank then rank=t.Rank; best=t end end; notify("Trees="..tostring(#trees).." mutated="..tostring(mutated).." best="..(best and (best.Best.." "..best.Zone) or "none")) end})
 local HomeRight=Home:AddRightGroupbox("Player")
@@ -97,18 +96,14 @@ local TrainLeft=Training:AddLeftGroupbox("Training")
 TrainLeft:AddToggle("AutoTrain",{Text="Auto Training",Default=false,Callback=function(on) Settings.AutoTrain=on; if on then task.spawn(function() while Settings.AutoTrain do pcall(function() Remotes.BatSwing:FireServer() end); task.wait(0.35) end end) end end})
 TrainLeft:AddToggle("AutoBubble",{Text="Auto Bubble",Default=false,Callback=function(on) Settings.AutoBubble=on; if on and bubbleId>0 then pcall(function() Remotes.TrainPop:FireServer(bubbleId) end) end end})
 local ServerLeft=Server:AddLeftGroupbox("Server")
-ServerLeft:AddToggle("AutoHop",{Text="Auto Server Hop",Default=false,Callback=function(on) Settings.AutoHop=on; if on then task.spawn(function() local empty=0; while Settings.AutoHop do local trees=getTrees(); local found=false; for _,t in ipairs(trees) do if t.Rank>0 then found=true end end; if found then empty=0 else empty=empty+1 end; if empty>=3 then notify("Hop server"); pcall(function() local q=queue_on_teleport or (syn and syn.queue_on_teleport); if q then q('loadstring(game:HttpGet("https://raw.githubusercontent.com/elzu00/neoel-hub/main/neoel.lua"))()') end end); pcall(function() game:GetService("TeleportService"):Teleport(game.PlaceId,LocalPlayer) end); break end; task.wait(5) end end) end end})
+ServerLeft:AddToggle("AutoHop",{Text="Auto Server Hop",Default=false,Callback=function(on) Settings.AutoHop=on; if on then task.spawn(function() local empty=0; while Settings.AutoHop do local trees=getTrees(); local found=false; for _,t in ipairs(trees) do if Settings.Target=="Any" then if t.Rank>0 then found=true end else for _,m in ipairs(t.Mutations) do if m==Settings.Target then found=true end end end end; if found then empty=0 else empty=empty+1 end; if empty>=3 then notify("Hop server"); pcall(function() local q=queue_on_teleport or (syn and syn.queue_on_teleport); if q then q('loadstring(game:HttpGet("https://raw.githubusercontent.com/elzu00/neoel-hub/main/neoel.lua"))()') end end); pcall(function() game:GetService("TeleportService"):Teleport(game.PlaceId,LocalPlayer) end); break end; task.wait(5) end end) end end})
 local FilterLeft=Filter:AddLeftGroupbox("Filter")
 FilterLeft:AddDropdown("Target",{Values={"Any","Shiny","Wet","Bloom","Electric","Chocolate","Gold","Toxic","Candy Cane","Diamond","Rainbow","Volcanic","Dark Matter","Frozen","Void","Astral","Nebula","Divine","Jolly","Glitched","Aurora","Sugarplum","Gingerbread","Giant 1000%"},Default="Any",Text="Target",Callback=function(v) Settings.Target=v end})
 FilterLeft:AddDropdown("Zone",{Values={"Auto","Zone1","Zone2","Zone3","Zone4","Zone5","Zone6","Zone7","Zone8","Zone9","Zone10","Zone11","Zone12","Zone13","Zone14","Zone15","Zone16","Zone17","Zone18","Zone19","Zone20","Zone21","Zone22","Zone23","Zone24","Zone25","Zone26","Zone27","Zone28","Zone29"},Default="Auto",Text="Zone",Callback=function(v) Settings.Zone=v end})
-local SetLeft=SettingsTab:AddLeftGroupbox("Settings")
-SetLeft:AddLabel("Menu key: RightShift")
-SetLeft:AddToggle("Watermark",{Text="Watermark",Default=true,Callback=function(on) Library:SetWatermarkVisibility(on) end})
-local SetRight=SettingsTab:AddRightGroupbox("Credits")
-SetRight:AddLabel("Neoel Hub")
 
+local oldGui=PlayerGui:FindFirstChild("NeoelLogo"); if oldGui then oldGui:Destroy() end
 local logoGui=Instance.new("ScreenGui"); logoGui.Name="NeoelLogo"; logoGui.ResetOnSpawn=false; logoGui.DisplayOrder=998; logoGui.Parent=PlayerGui
-local logoBtn=Instance.new("ImageButton"); logoBtn.Size=UDim2.new(0,56,0,56); logoBtn.Position=UDim2.new(0,16,0.5,-28); logoBtn.BackgroundColor3=Color3.fromRGB(24,5,8); logoBtn.Image="rbxassetid://90414991684071"; logoBtn.ImageColor3=Color3.fromRGB(180,10,25); logoBtn.Parent=logoGui
+local logoBtn=Instance.new("ImageButton"); logoBtn.Size=UDim2.new(0,56,0,56); logoBtn.Position=UDim2.new(0,16,0.5,-28); logoBtn.BackgroundColor3=Color3.fromRGB(24,5,8); logoBtn.Image="rbxassetid://90414991684071"; logoBtn.Parent=logoGui
 Instance.new("UICorner",logoBtn).CornerRadius=UDim.new(0,14); local lglow=Instance.new("UIStroke",logoBtn); lglow.Color=Color3.fromRGB(160,0,20); lglow.Thickness=3; lglow.Transparency=0.15
 local dragging=false; local dragMoved=false; local dragStart=nil; local btnStart=nil
 logoBtn.InputBegan:Connect(function(i) if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then dragging=true; dragMoved=false; dragStart=i.Position; btnStart=logoBtn.Position end end)
